@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Назначение</title>
+    <style>
+        :root {
+            --bg-start: #0f0c29;
+            --bg-mid: #302b63;
+            --bg-end: #24243e;
+            --text: #e0e0ff;
+            --accent: #00ddeb;
+            --accent-dark: #0099aa;
+            --card-bg: rgba(30, 30, 60, 0.75);
+            --border: #444466;
+            --select-bg: #1a1a3a;
+            --select-text: #e0e0ff;
+            --select-hover: #2a2a5a;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            background: linear-gradient(135deg, var(--bg-start), var(--bg-mid), var(--bg-end));
+            color: var(--text);
+            min-height: 100vh;
+            background-attachment: fixed;
+            padding: 20px;
+            margin: 0;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            background:
+                    radial-gradient(circle at 15% 25%, rgba(0,221,235,0.08) 0%, transparent 50%),
+                    radial-gradient(circle at 85% 75%, rgba(0,221,235,0.07) 0%, transparent 60%);
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .container {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 2.5rem;
+            max-width: 500px;
+            margin: 3rem auto;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.6);
+            text-align: center;
+        }
+
+        h1 {
+            color: var(--accent);
+            text-shadow: 0 2px 12px rgba(0,221,235,0.5);
+            margin-bottom: 2rem;
+            font-size: 1.8rem;
+        }
+
+        select {
+            width: 100%;
+            padding: 14px;
+            margin: 1rem 0;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            background: var(--select-bg);
+            color: var(--select-text);
+            font-size: 1.1rem;
+            appearance: none;
+            cursor: pointer;
+            box-shadow: inset 0 2px 6px rgba(0,0,0,0.3);
+        }
+
+        /* Стили для выпадающего списка (в большинстве браузеров) */
+        select option {
+            background: var(--select-bg);
+            color: var(--select-text);
+        }
+
+        select option:hover,
+        select option:checked {
+            background: var(--select-hover);
+            color: var(--accent);
+        }
+
+        select:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 12px rgba(0,221,235,0.4);
+        }
+
+        /* Стрелка вниз (кросс-браузерный хак) */
+        select {
+            background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%2300ddeb'%3e%3cpath d='M7 10l5 5 5-5z'/%3e%3c/svg%3e");
+            background-repeat: no-repeat;
+            background-position: right 1rem center;
+            background-size: 1.2rem;
+        }
+
+        button {
+            width: 100%;
+            padding: 16px;
+            margin-top: 1.5rem;
+            background: linear-gradient(45deg, var(--accent-dark), var(--accent));
+            border: none;
+            color: white;
+            font-size: 1.2rem;
+            font-weight: 600;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 6px 20px rgba(0,221,235,0.35);
+        }
+
+        button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 30px rgba(0,221,235,0.5);
+        }
+
+        a {
+            display: block;
+            margin-top: 2rem;
+            color: var(--accent);
+            text-decoration: none;
+            font-size: 1.1rem;
+        }
+
+        a:hover {
+            color: white;
+            text-shadow: 0 0 10px var(--accent);
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>Назначить студента на курс</h1>
+
+    <form th:action="@{/assign}" method="post">
+        <select name="studentId">
+            <option value="">Выберите студента...</option>
+            <option th:each="student : ${students}"
+                    th:value="${student.id}"
+                    th:text="${student.firstName} + ' ' + ${student.lastName}"></option>
+        </select>
+
+        <select name="courseId">
+            <option value="">Выберите курс...</option>
+            <option th:each="course : ${courses}"
+                    th:value="${course.id}"
+                    th:text="${course.title}"></option>
+        </select>
+
+        <button type="submit">Назначить</button>
+    </form>
+
+    <a href="/">← Главная</a>
+</div>
+</body>
+</html>
